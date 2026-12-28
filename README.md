@@ -7,6 +7,7 @@
 | [NexusAI](https://github.com/yizihahamao-ctrl/nexusai-workbench) | 同一问题下，哪些文档被召回，重排后谁到了第一位 | FastAPI · Vue 3 · LangGraph · MCP |
 | [简历智筛](https://github.com/yizihahamao-ctrl/resume-screening) | 一条岗位要求对应简历的哪一页、哪句话 | Node.js · OCR · IndexedDB |
 | [AgentPV](https://github.com/yizihahamao-ctrl/AgentPV) · 团队项目 | 从光伏和储能告警回看传感器读数与检索依据 | ONNX Runtime · FastAPI · Streamlit |
+| [Trade-off Lab](https://github.com/yizihahamao-ctrl/trade-off-lab) · 团队项目 | 同一批任务在 26 种调度配置下，完工时间、能耗和 P95 延迟如何变化 | Python · Plotly · JavaScript |
 
 ## 一次中文检索排错
 
