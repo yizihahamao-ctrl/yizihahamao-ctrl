@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yizi · AI 应用开发作品集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f1;color:#123e33;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main,header,footer{width:min(1160px,90%);margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}header{height:86px;border-bottom:1px solid #ccd5ca}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}.logo{display:flex;gap:10px;align-items:center;font:bold 25px Arial;letter-spacing:-1px}nav{font-size:14px;gap:30px}.hero,#gallery{display:grid;grid-template-columns:1fr 1fr;gap:40px}.hero{padding:76px 0 84px;align-items:center}small,.tag{font:600 12px/1.6 monospace;letter-spacing:1px}small{color:#527769}.dot{display:inline-block;width:9px;height:9px;background:#f17039;border-radius:50%;margin-right:10px}h1{font-size:clamp(48px,5.4vw,78px);letter-spacing:-.05em;line-height:1.18;margin:22px 0}em{font-style:normal;color:#e46430}p{color:#52675e;max-width:460px;margin:12px 0 24px}.btn,button{background:#123e33;color:white;border:0;border-radius:30px;padding:13px 24px;font:600 15px system-ui;display:inline-block;cursor:pointer}.btn:hover,button:hover{background:#27644d;text-decoration:none}.chart{background:#103d32;color:#f6faea;padding:30px 34px;border-radius:24px;box-shadow:0 15px 35px #06332512}.chart small,.chart a{color:#c0dbcc}.chart a{font-size:12px}.chart strong{font:500 48px/1.3 Arial;letter-spacing:-2px;color:#d4ff86}.chart .row{gap:6px}.chart label{font-size:14px}output{font:bold 17px monospace;color:#d4ff86}input{width:100%;accent-color:#d4ff86;cursor:pointer;margin:10px 0 16px}#plot{display:block;width:100%;margin:5px 0 10px}#strategy{font:13px/1.5 monospace;text-align:right;max-width:45%}section{scroll-margin-top:20px}.title{border-top:1px solid #ccd5ca;padding:30px 0}h2,h3{margin:0;letter-spacing:-1px}h2{font-size:34px}h3{font-size:26px}article{min-width:0}.pic{display:block;width:100%;border-radius:18px;overflow:hidden;padding:7% 7% 0;aspect-ratio:1.75;background:var(--bg)}.pic:hover{background:var(--bg)}img{width:100%;display:block}article img{box-shadow:0 5px 26px #11392c23;border-radius:6px;transition:transform .3s}article:hover img{transform:translateY(-4px)}article .row{margin-top:16px}article p{margin:6px 0 12px}.more{padding:0;color:#164b39;background:none}.more:hover{background:none;text-decoration:underline}.tag{color:#627568}#about{margin-top:70px}#about p{max-width:720px}footer{border-top:1px solid #ccd5ca;padding:30px 0;font-size:14px}dialog{border:0;border-radius:20px;padding:25px;color:inherit;width:min(780px,94%);background:#fafbf6}dialog::backdrop{background:#051f19aa}dialog p{max-width:100%}dialog img{margin:20px 0}dialog button{padding:7px 14px}select{padding:8px;border-radius:6px;font:inherit;color:inherit;max-width:100%}#result{display:block;margin:12px 0;color:#145e48}dialog a:not(.btn){text-decoration:underline}
+@media(max-width:800px){.hero,#gallery{grid-template-columns:1fr}.hero{padding:40px 0}.chart{padding:22px 18px}header{height:68px}nav{gap:15px;font-size:13px}h1{font-size:clamp(41px,11vw,62px)}.chart strong{font-size:35px}#strategy{font-size:11px}.chart small,.chart a,.tag{font-size:10px;letter-spacing:0}h3{font-size:22px}h2{font-size:27px}.row{gap:8px}footer{font-size:12px}}
+</style>
+<header><a class="logo" href="#"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#123e33" d="M0 2h9l11 14v14h-8V18z"/><circle fill="#ef7139" cx="24" cy="8" r="6"/></svg>Yizi</a><nav><a href="#projects">项目</a><a href="#about">关于我</a><a href="https://github.com/yizihahamao-ctrl">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><small><i class="dot"></i>AI APPLICATION DEVELOPER</small>
+<h1>让 AI 的答案，<br>有据可查<em>。</em></h1>
+<p>我是 Yizi，专注中文检索与智能体工具开发。我喜欢把模型的判断拆开来看，从一条引用、一轮重排，到一次可复现的对照实验。</p>
+<a class="btn" href="#projects">查看 4 个项目　↓</a></div>
+<div class="chart">
+<div class="row"><small>TRADE-OFF LAB　/　交互实验</small><a href="https://github.com/yizihahamao-ctrl/trade-off-lab/blob/main/data/extended_results.csv">源数据 ↗</a></div>
+<div style="margin-top:20px">时延限制下的最低能耗</div>
+<div class="row"><div><strong id="energy"></strong> J</div><span id="strategy"></span></div>
+<svg id="plot" viewBox="0 0 460 160" role="img" aria-label="时延上限越宽松，可选方案中的最低能耗呈阶梯式下降"></svg>
+<div class="row"><label for="cap">拖动调整 P95 时延上限</label><output id="limit" for="cap"></output></div>
+<input type="range" min="360" max="700" value="500" step="5" id="cap">
+<div class="row"><small>模拟轻负载 · SEED 20000</small><small id="count"></small></div>
+</div></section>
+<section id="projects"><div class="row title"><h2>精选项目</h2><small>SELECTED WORK　/　04</small></div><div id="gallery"></div></section>
+<section id="about" class="title"><small>ABOUT ME</small><h2>我怎样验证一个改动？</h2><p>在 NexusAI 里，我追踪一篇正确文档从候选集到最终结果的排名。把重排候选数从 8 提到 12，再把相对阈值从 80% 调到 65%，前五名多找对了两道题，但首位命中没有变化。这个差别让我保留了原有默认值，也把漏答复盘做成了可重复操作的实验。</p><a class="btn" href="https://github.com/yizihahamao-ctrl/nexusai-workbench/blob/main/benchmarks/budget.json">查看逐题记录 ↗</a></section>
+</main><footer><a href="https://github.com/yizihahamao-ctrl">@yizihahamao-ctrl ↗</a><a href="#">回到顶部 ↑</a></footer>
+<dialog id="detail"><div class="row"><h3 id="name"></h3><form method="dialog"><button aria-label="关闭">×</button></form></div><div id="info"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), data=[["Near-edge only","Default",111.71411248510555,4122.768261017828],["Cloud only","Default",205.84291714891768,355.5779217659275],["Fastest compute","Default",205.84291714891768,355.5779217659275],["Earliest finish","Default",198.15653830735343,355.5779217659275],["Min incremental energy","Default",110.74643684716102,1807.92838797608],["Weighted greedy","Balanced",194.59558431714913,355.5779217659275],["Weighted greedy","Time-first",197.43404845707175,355.5779217659275],["Weighted greedy","Energy-first",151.37806056114977,429.33065260637807],["Weighted greedy","Latency-first",195.36160673577757,355.5779217659275],["Weighted greedy","Time-energy",192.20172301217332,355.5779217659275],["Weighted greedy","Time-latency",198.15653830735343,355.5779217659275],["Weighted greedy","Energy-latency",176.08852935283713,358.26341015137535],["Contextual bandit","Balanced",192.54056161034103,355.5779217659275],["Contextual bandit","Time-first",198.55732570146196,355.5779217659275],["Contextual bandit","Energy-first",139.2794282114743,540.0905779647221],["Contextual bandit","Latency-first",192.3150866065137,355.5779217659275],["Contextual bandit","Time-energy",192.54056161034103,355.5779217659275],["Contextual bandit","Time-latency",198.55732570146196,355.5779217659275],["Contextual bandit","Energy-latency",175.5137956013076,358.26341015137535],["Stochastic rollout","Balanced",154.4855875327802,429.36858686804766],["Stochastic rollout","Time-first",157.8272127027417,394.62769309345157],["Stochastic rollout","Energy-first",124.84579961521038,612.4104527309942],["Stochastic rollout","Latency-first",196.12682564033295,355.5779217659275],["Stochastic rollout","Time-energy",132.53283003103803,536.0034159689884],["Stochastic rollout","Time-latency",196.12682564033295,355.5779217659275],["Stochastic rollout","Energy-latency",157.7746194491697,435.6657795164207]];
+const x=t=>40+(t-360)*1.01,y=e=>130-(e-120)*1.9;
+const pick=t=>data.filter(r=>r[3]<=t).sort((a,b)=>a[2]-b[2]);
+let path='M40 '+y(pick(360)[0][2]);
+for(const t of data.map(r=>r[3]).filter(t=>t>360&&t<700).sort((a,b)=>a-b))path+='H'+x(t)+'V'+y(pick(t)[0][2]);
+path+='H'+x(700);
+function update(){
+const t=+$('#cap').value, rows=pick(t),[algo,preset,e]=rows[0];
+$('#limit').textContent=t+' ms';$('#energy').textContent=e.toFixed(2);$('#strategy').innerHTML=algo+'<br>'+preset;$('#count').textContent=rows.length+' / 26 组满足限制';
+$('#plot').innerHTML='<g font-size="12" fill="#bdd4c5">'+[120,140,160,180].map(v=>'<path stroke="#386153" stroke-dasharray="4 4" d="M40 '+y(v)+'H384"/><text x="5" y="'+(y(v)+4)+'">'+v+'</text>').join('')+[360,450,550,650,700].map(v=>'<text text-anchor="middle" x="'+x(v)+'" y="151">'+v+'</text>').join('')+'<text x="410" y="151">ms</text></g><path d="'+path+' V130H40Z" fill="#caff8314"/><path stroke="#d4ff86" stroke-width="3" fill="none" d="'+path+'"/><path stroke="#ff975d" stroke-dasharray="4 4" d="M'+x(t)+' 8V130"/><circle cx="'+x(t)+'" cy="'+y(e)+'" r="6" fill="#ff975d" stroke="#fff"/>';
+}
+$('#cap').oninput=update; update();
+const cases=[
+['NexusAI','nexus','nexusai-workbench','#d7e5d4','中文知识库与智能体工作台，逐步追踪正确文档为什么掉出前五名。','FastAPI · Vue 3 · BGE · LangGraph','固定 42 篇合成文档和 200 道问题，分别调整重排候选数与相对筛选阈值。选择一组参数，查看离线评测结果。'],
+['简历智筛','resume','resume-screening','#eee0cb','把岗位要求与简历中的原文逐项对照，让审核者能回到具体页面。','Node.js · OCR · IndexedDB','扫描件要先经过文字识别，识别错误可能影响匹配结果。保留页码和证据片段，方便人工回查。没有找到证据时，仍需要人工确认候选人的经历。'],
+['AgentPV','pv','AgentPV','#d9e4eb','从光伏和储能告警追溯传感器读数与检索依据。','ONNX Runtime · FastAPI · Streamlit','排查告警时，先核对触发告警的读数，再检查检索到的材料是否适用于当前设备。模型给出的解释用于辅助判断，现场原因需要进一步核实。'],
+['Trade-off Lab','trade','trade-off-lab','#e5dfec','用同一批任务比较 26 种调度配置的完工时间、能耗与尾延迟。','Python · Plotly · JavaScript','首页取轻负载场景的一次模拟，先排除 P95 时延超过上限的配置，再取能耗最小的一组。从 500 ms 放宽到 550 ms，能耗从 151.38 J 变成 132.53 J。完整实验还考虑完工时间，单次模拟的选择不能推广到所有负载。']
+];
+cases.forEach(([title,key,repo,bg,desc,tech,body],i)=>{
+const a=document.createElement('article');
+a.innerHTML='<button class="pic" style="--bg:'+bg+'" aria-label="查看'+title+'"><img src="assets/'+key+'.png" alt="'+title+' 项目截图"></button><div class="row"><h3>'+title+'</h3><span class="tag">'+(i>1?'团队项目':'个人项目')+' / 0'+(i+1)+'</span></div><p>'+desc+'</p><div class="row"><span class="tag">'+tech+'</span><button class="more">详情 ↗</button></div>';
+$('#gallery').append(a);
+a.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+$('#name').textContent=title;
+$('#info').innerHTML='<p>'+body+'</p>'+(i?'':'<label>候选数 / 相对阈值　<select id="config"><option>8 / 80%</option><option>12 / 80%</option><option>8 / 65%</option><option>12 / 65%</option></select></label><b aria-live="polite" id="result"></b><p>四组首位命中均为 147 / 168，无关题均有 16 / 32 返回空结果。这些数据只衡量检索阶段。</p>')+'<a class="btn" href="https://github.com/yizihahamao-ctrl/'+repo+'">查看 GitHub 源码 ↗</a><img alt="'+title+' 界面" src="assets/'+key+'.png">';
+if(!i){const s=$('#config');s.onchange=()=>{const j=s.selectedIndex,h=[159,160,160,161][j];$('#result').textContent='前五命中 '+h+' / 168（'+(h/1.68).toFixed(2)+'%） · MRR@5 '+[.90694,.90893,.90893,.91091][j]};s.onchange()}
+$('#detail').showModal();$('#detail').scrollTop=0;
+})
+})
+</script></html>
