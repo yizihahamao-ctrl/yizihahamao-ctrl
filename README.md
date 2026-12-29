@@ -1,6 +1,6 @@
 # 你好，我是 yizihahamao-ctrl
 
-[浏览个人作品集与交互实验 ↗](https://yizihahamao-ctrl.github.io/)
+[浏览个人作品集与交互实验 ↗](https://yizihahamao-ctrl.github.io/yizihahamao-ctrl/)
 
 我在做中文检索、智能体工具调用和 AI 应用开发。我关心一个很具体的问题：**当模型给出结论时，用户能不能回到原始材料核对它？**
 
